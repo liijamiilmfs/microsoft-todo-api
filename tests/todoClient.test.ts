@@ -86,6 +86,27 @@ test("request prefixes relative paths, adds auth and JSON headers, and parses JS
   assert.equal(headers.get("content-type"), "application/json");
 });
 
+test("baseUrl with several trailing slashes still yields a clean request URL", async () => {
+  const calls = installFetch(() => jsonResponse({}));
+  const client = new MicrosoftTodoClient("token-123", {
+    baseUrl: "https://graph.test/v1.0///"
+  });
+
+  await client.request("/me/todo/lists");
+
+  assert.equal(inputToString(calls[0].input), "https://graph.test/v1.0/me/todo/lists");
+});
+
+test("baseUrl with a long slash run that is not trailing is handled in linear time", () => {
+  // The old regex took about 2.4s per 100k slashes and grew with the square of the length.
+  const baseUrl = `https://graph.test/${"/".repeat(200_000)}x`;
+
+  const started = performance.now();
+  new MicrosoftTodoClient("token-123", { baseUrl });
+
+  assert.ok(performance.now() - started < 1000);
+});
+
 test("request throws GraphApiError with status, message, body, and request id", async () => {
   const errorBody = { error: { message: "Too many requests" } };
 

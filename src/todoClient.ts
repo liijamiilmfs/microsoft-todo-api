@@ -307,5 +307,10 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 function trimTrailingSlashes(value: string): string {
-  return value.replace(/\/+$/, "");
+  // A loop, not /\/+$/: that regex is quadratic on long slash runs (CodeQL js/polynomial-redos).
+  let end = value.length;
+  while (end > 0 && value[end - 1] === "/") {
+    end--;
+  }
+  return value.slice(0, end);
 }
