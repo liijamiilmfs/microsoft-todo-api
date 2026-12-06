@@ -19,7 +19,7 @@
     "node": ">=24"
   },
   "dependencies": {
-    "@azure/msal-node": "^7.2.3",
+    "@azure/msal-node": "^7.2.4",
     "@azure/msal-node-extensions": "^5.6.4"
   },
   "devDependencies": {
