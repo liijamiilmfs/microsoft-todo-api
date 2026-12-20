@@ -98,6 +98,11 @@ Pull requests and pushes to `dev` or `main` run the tests, TypeScript check,
 coverage upload, and CodeQL. Dependabot checks npm packages and GitHub Actions
 weekly and opens update pull requests against `dev`.
 
+Dependabot reads its configuration from the default branch (`main`), even
+when updates target `dev`. Promote changes to `.github/dependabot.yml` to
+`main` to activate them. The CodeQL group covers version updates; security
+updates are configured separately by GitHub.
+
 To enable coverage uploads, connect this public repository to Codecov. The
 workflow uses GitHub's OIDC token, so no Codecov upload secret is needed.
 
